@@ -1,21 +1,29 @@
-fn hello() -> String {
-    String::from("Hello, world!")
+mod api;
+
+use std::env;
+
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    setup()?;
+
+    log::info!("Inicializando app...");
+
+    api::rest::server::run().await?;
+
+    Ok(())
 }
 
-fn not_used_function() -> i32 {
-    return 2 + 2;
+fn setup() -> anyhow::Result<()> {
+    env_logger::init();
+    print_env();
+
+    Ok(())
 }
 
-fn main() {
-    println!("{}", hello());
-}
+fn print_env() {
+    log::info!("Variáveis de ambiente:");
 
-#[cfg(test)]
-mod tests {
-    use super::hello;
-
-    #[test]
-    fn test_hello() {
-        assert_eq!(hello(), "Hello, world!");
+    for (key, value) in env::vars() {
+        log::info!("{}: {}", key, value)
     }
 }

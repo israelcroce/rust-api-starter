@@ -1,4 +1,4 @@
-# Rust Starter Project
+# Rust API Starter
 
 Este é um projeto base em Rust para iniciar novos projetos rapidamente. Inclui a configuração básica de desenvolvimento e melhores praticas para a subida do código para produção.
 

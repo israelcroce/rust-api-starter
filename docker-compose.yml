@@ -2,7 +2,7 @@ version: "3.9"
 services:
   app:
     build: .
-    container_name: "rust-starter-project"
+    container_name: "rust-api-starter"
     entrypoint: ./entrypoint.sh
     volumes:
       - .:/app

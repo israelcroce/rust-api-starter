@@ -26,4 +26,4 @@ build-release:
 ## dev-docker: run docker development application
 .PHONY: dev-docker
 dev-docker:
-	docker-compose up
+	docker compose up

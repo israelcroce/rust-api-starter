@@ -1,3 +1,10 @@
+[env]
+APP_ENV = { script = ["echo ${APP_ENV:=development}"] }
+RUST_LOG = "info"
+
+[config]
+env_files = ["./.env", "./.env.${APP_ENV}"]
+
 [tasks.run]
 description = "Runs cargo execute"
 command = "cargo"
